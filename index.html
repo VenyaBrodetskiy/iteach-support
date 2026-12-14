@@ -110,6 +110,9 @@ sup {line-height:0}
 .follow {margin-top:24px;display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--body)}
 .follow svg {color:#6453be;margin-top:2px;width:21px;height:21px}
 .follow strong {color:var(--ink);font-weight:550}
+.coverage {margin:24px 0 0}
+.coverage strong {font-weight:570}
+.coverage p+p {margin-top:8px}
 dialog {width:min(500px,92vw);padding:28px;border:1px solid var(--line);border-radius:20px;color:var(--ink);box-shadow:0 24px 72px #24273929}
 dialog::backdrop {background:#14152c77}
 .title-row {justify-content:space-between;gap:16px}
@@ -300,6 +303,14 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
     </div>
   </section>
   <p class="follow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle-reply" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path><path d="m10 15-3-3 3-3"></path><path d="M7 12h8a2 2 0 0 1 2 2v1"></path></svg><span><strong>Keep the teacher updated.</strong> The iTeach team shares the workaround or fix in the school chat.</span></p>
+  <section class="policy coverage" aria-labelledby="coverage-title">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M19 19q0 3-4 3h-3"/></svg>
+    <div>
+      <h2 id="coverage-title">Who responds in Teams?</h2>
+      <p>On-call engineers respond in iTeach dev support during working hours. Several engineers will cover each shift for the first few weeks after launch. After that, one engineer will be on duty at a time. We’ll share the schedule and phone numbers directly with the iTeach team.</p>
+      <p><strong>No reply to a showstopper after a few minutes?</strong> Call the engineer on duty.</p>
+    </div>
+  </section>
 </main>
 <dialog id="report" aria-labelledby="report-title">
   <div class="title-row"><h2 id="report-title"></h2><button class="close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>

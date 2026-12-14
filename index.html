@@ -24,7 +24,6 @@ header {border-bottom:1px solid #e6e7ef}
 .bar {min-height:60px;justify-content:space-between}
 .brand {gap:9px;font-size:22px;font-weight:650;letter-spacing:-.9px}
 .brand img {width:32px;height:32px}
-.brand span {border-left:1px solid #d3d6e1;margin-left:8px;padding-left:18px;letter-spacing:0;font-weight:450;color:var(--body);font-size:15px}
 nav {gap:26px;color:#4e5670;font-size:14px;font-weight:500}
 nav a:hover {color:var(--purple);text-decoration:underline;text-underline-offset:4px}
 .close:hover {background:#f1f2fa}
@@ -163,16 +162,13 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
  .case .status {grid-row:1/3}
  .case p,.case h3 {grid-column:2;padding:0}
  nav {gap:16px}
- .brand span {font-size:14px;padding-left:12px;margin-left:2px}
 }
 @media (min-width:901px) {.route-start {display:contents}}
 @media (max-width:600px) {
  .bar {min-height:56px}
  .brand {font-size:20px;gap:7px}
  .brand img {width:28px;height:28px}
- .brand span {display:none}
  nav {font-size:13px;gap:12px}
- nav a:last-child {display:none}
  h1 {font-size:clamp(23px,7vw,28px);letter-spacing:-1px}
  .policy {margin:14px 0;gap:9px;padding:14px;font-size:14px}
  .policy svg {width:18px;height:18px;margin-top:2px}
@@ -197,17 +193,40 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
  .follow {font-size:14px}
  dialog {padding:20px}
 }
+.brand span {border:0;margin:0 0 0 -3px;padding:0;color:var(--ink);font:inherit;letter-spacing:inherit}
+.pages {display:flex;gap:5px;font-size:14px;align-items:center}
+.pages a {padding:7px 13px;border-radius:9px;color:var(--body);font-weight:510;line-height:1.4}
+.pages a[aria-current] {background:#efedff;color:var(--purple)}
+.pages a:hover {background:#f3f3fb;color:var(--purple);text-decoration:none}
+@media (max-width:600px) {
+  .bar {flex-direction:column;justify-content:center;gap:10px;padding:12px 0}
+  .brand {gap:7px;font-size:20px}
+  .brand img {width:28px;height:28px}
+  .brand span,.pages a:last-child {display:inline}
+  .pages a {padding:6px 9px;font-size:13px}
+}
+@media (max-width:350px) {
+  .pages a {padding:6px;font-size:12px}
+}
+.page-title {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:600px) {.resources {gap:18px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iMjYuODQyNCIgY3k9IjI4LjA5MTUiIHI9IjMuMTIxMjUiIGZpbGw9IiNENTVDODAiLz4KICA8Y2lyY2xlIGN4PSIzLjEyMTI1IiBjeT0iMy4xMjEyNSIgcj0iMy4xMjEyNSIgdHJhbnNmb3JtPSJtYXRyaXgoLTEgMCAwIDEgNzQuOTA5NyAyNC45NzAyKSIgZmlsbD0iI0Q1NUM4MCIvPgogIDxjaXJjbGUgY3g9IjE5LjM1MTciIGN5PSI0NS41NzA1IiByPSIzLjEyMTI1IiBmaWxsPSIjRDU1QzgwIi8+CiAgPGNpcmNsZSBjeD0iMy4xMjEyNSIgY3k9IjMuMTIxMjUiIHI9IjMuMTIxMjUiIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDgzLjY0OTQgNDIuNDQ5MikiIGZpbGw9IiNENTVDODAiLz4KICA8Y2lyY2xlIGN4PSIzMy4wODUxIiBjeT0iNjMuMDQ5NSIgcj0iMy4xMjEyNSIgZmlsbD0iI0Q1NUM4MCIvPgogIDxjaXJjbGUgY3g9IjMuMTIxMjUiIGN5PSIzLjEyMTI1IiByPSIzLjEyMTI1IiB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSA3MS4xNjQ2IDU5LjkyODIpIiBmaWxsPSIjRDU1QzgwIi8+CiAgPGNpcmNsZSBjeD0iNTAuNTY0MSIgY3k9Ijc5LjI3OTkiIHI9IjMuMTIxMjUiIGZpbGw9IiNENTVDODAiLz4KICA8Y2lyY2xlIGN4PSI1MC41NjQxIiBjeT0iMzkuMzI3OCIgcj0iMy4xMjEyNSIgZmlsbD0iI0Q1NUM4MCIvPgogIDxwYXRoIGQ9Ik01MC41ODYyIDM5LjA4MDlMMjcuNDg1MiAyNy40Mzg1TDE5LjgyNTcgNDUuNTE0OU01MC41ODYyIDM5LjA4MDlMNzMuNjg3MyAyNy40Mzg1TDgxLjM0NjggNDUuNTE0OU01MC41ODYyIDM5LjA4MDlMMTkuODI1NyA0NS41MTQ5TTUwLjU4NjIgMzkuMDgwOUw2Ny44NjYxIDYzLjIyMzdNNTAuNTg2MiAzOS4wODA5TDMzLjMwNjQgNjMuMjIzN001MC41ODYyIDM5LjA4MDlMODEuMzQ2OCA0NS41MTQ5TTgxLjM0NjggNDUuNTE0OUw2Ny44NjYxIDYzLjIyMzdNNjcuODY2MSA2My4yMjM3TDUwLjU4NjIgODAuMzgxTDMzLjMwNjQgNjMuMjIzN002Ny44NjYxIDYzLjIyMzdIMzMuMzA2NE0zMy4zMDY0IDYzLjIyMzdMMTkuODI1NyA0NS41MTQ5IiBzdHJva2U9IiNENTVDODAiIHN0cm9rZS13aWR0aD0iMi40OTciLz4KICA8cGF0aCBkPSJNOTcuODgyMyA3My45MTExVjg4Ljg5MzFDOTcuODgyMyA5MS4wMTIzIDk3LjA0MDQgOTMuMDQ0NyA5NS41NDIgOTQuNTQzMkM5NC4wNDM1IDk2LjA0MTcgOTIuMDExMSA5Ni44ODM1IDg5Ljg5MTkgOTYuODgzNUg3NS45MDg3IiBzdHJva2U9IiNENTVDODAiIHN0cm9rZS13aWR0aD0iMi40OTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik05Ny44ODIzIDI0Ljk3MDJWOS45ODgyM0M5Ny44ODIzIDcuODY5MDUgOTcuMDQwNCA1LjgzNjY1IDk1LjU0MiA0LjMzODE3Qzk0LjA0MzUgMi44Mzk2OCA5Mi4wMTExIDEuOTk3ODMgODkuODkxOSAxLjk5NzgzSDc1LjkwODciIHN0cm9rZT0iI0Q1NUM4MCIgc3Ryb2tlLXdpZHRoPSIyLjQ5NyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTEuOTk3NjEgNzMuOTExMVY4OC44OTMxQzEuOTk3NjEgOTEuMDEyMyAyLjgzOTQ0IDkzLjA0NDcgNC4zMzc5MyA5NC41NDMyQzUuODM2NDIgOTYuMDQxNyA3Ljg2ODgyIDk2Ljg4MzUgOS45ODggOTYuODgzNUgyMy45NzEyIiBzdHJva2U9IiNENTVDODAiIHN0cm9rZS13aWR0aD0iMi40OTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xLjk5NzYxIDI0Ljk3MDJWOS45ODgyM0MxLjk5NzYxIDcuODY5MDUgMi44Mzk0NCA1LjgzNjY1IDQuMzM3OTMgNC4zMzgxN0M1LjgzNjQyIDIuODM5NjggNy44Njg4MiAxLjk5NzgzIDkuOTg4IDEuOTk3ODNIMjMuOTcxMiIgc3Ryb2tlPSIjRDU1QzgwIiBzdHJva2Utd2lkdGg9IjIuNDk3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="">iTeach<span>Production support</span></div>
-    <nav aria-label="Guide"><a href="#examples">Examples <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a href="https://github.com/orgs/Teachin-iTeach/projects/2" target="_blank" rel="noopener noreferrer">GitHub board <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></nav>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iMjYuODQyNCIgY3k9IjI4LjA5MTUiIHI9IjMuMTIxMjUiIGZpbGw9IiNENTVDODAiLz4KICA8Y2lyY2xlIGN4PSIzLjEyMTI1IiBjeT0iMy4xMjEyNSIgcj0iMy4xMjEyNSIgdHJhbnNmb3JtPSJtYXRyaXgoLTEgMCAwIDEgNzQuOTA5NyAyNC45NzAyKSIgZmlsbD0iI0Q1NUM4MCIvPgogIDxjaXJjbGUgY3g9IjE5LjM1MTciIGN5PSI0NS41NzA1IiByPSIzLjEyMTI1IiBmaWxsPSIjRDU1QzgwIi8+CiAgPGNpcmNsZSBjeD0iMy4xMjEyNSIgY3k9IjMuMTIxMjUiIHI9IjMuMTIxMjUiIHRyYW5zZm9ybT0ibWF0cml4KC0xIDAgMCAxIDgzLjY0OTQgNDIuNDQ5MikiIGZpbGw9IiNENTVDODAiLz4KICA8Y2lyY2xlIGN4PSIzMy4wODUxIiBjeT0iNjMuMDQ5NSIgcj0iMy4xMjEyNSIgZmlsbD0iI0Q1NUM4MCIvPgogIDxjaXJjbGUgY3g9IjMuMTIxMjUiIGN5PSIzLjEyMTI1IiByPSIzLjEyMTI1IiB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSA3MS4xNjQ2IDU5LjkyODIpIiBmaWxsPSIjRDU1QzgwIi8+CiAgPGNpcmNsZSBjeD0iNTAuNTY0MSIgY3k9Ijc5LjI3OTkiIHI9IjMuMTIxMjUiIGZpbGw9IiNENTVDODAiLz4KICA8Y2lyY2xlIGN4PSI1MC41NjQxIiBjeT0iMzkuMzI3OCIgcj0iMy4xMjEyNSIgZmlsbD0iI0Q1NUM4MCIvPgogIDxwYXRoIGQ9Ik01MC41ODYyIDM5LjA4MDlMMjcuNDg1MiAyNy40Mzg1TDE5LjgyNTcgNDUuNTE0OU01MC41ODYyIDM5LjA4MDlMNzMuNjg3MyAyNy40Mzg1TDgxLjM0NjggNDUuNTE0OU01MC41ODYyIDM5LjA4MDlMMTkuODI1NyA0NS41MTQ5TTUwLjU4NjIgMzkuMDgwOUw2Ny44NjYxIDYzLjIyMzdNNTAuNTg2MiAzOS4wODA5TDMzLjMwNjQgNjMuMjIzN001MC41ODYyIDM5LjA4MDlMODEuMzQ2OCA0NS41MTQ5TTgxLjM0NjggNDUuNTE0OUw2Ny44NjYxIDYzLjIyMzdNNjcuODY2MSA2My4yMjM3TDUwLjU4NjIgODAuMzgxTDMzLjMwNjQgNjMuMjIzN002Ny44NjYxIDYzLjIyMzdIMzMuMzA2NE0zMy4zMDY0IDYzLjIyMzdMMTkuODI1NyA0NS41MTQ5IiBzdHJva2U9IiNENTVDODAiIHN0cm9rZS13aWR0aD0iMi40OTciLz4KICA8cGF0aCBkPSJNOTcuODgyMyA3My45MTExVjg4Ljg5MzFDOTcuODgyMyA5MS4wMTIzIDk3LjA0MDQgOTMuMDQ0NyA5NS41NDIgOTQuNTQzMkM5NC4wNDM1IDk2LjA0MTcgOTIuMDExMSA5Ni44ODM1IDg5Ljg5MTkgOTYuODgzNUg3NS45MDg3IiBzdHJva2U9IiNENTVDODAiIHN0cm9rZS13aWR0aD0iMi40OTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik05Ny44ODIzIDI0Ljk3MDJWOS45ODgyM0M5Ny44ODIzIDcuODY5MDUgOTcuMDQwNCA1LjgzNjY1IDk1LjU0MiA0LjMzODE3Qzk0LjA0MzUgMi44Mzk2OCA5Mi4wMTExIDEuOTk3ODMgODkuODkxOSAxLjk5NzgzSDc1LjkwODciIHN0cm9rZT0iI0Q1NUM4MCIgc3Ryb2tlLXdpZHRoPSIyLjQ5NyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTEuOTk3NjEgNzMuOTExMVY4OC44OTMxQzEuOTk3NjEgOTEuMDEyMyAyLjgzOTQ0IDkzLjA0NDcgNC4zMzc5MyA5NC41NDMyQzUuODM2NDIgOTYuMDQxNyA3Ljg2ODgyIDk2Ljg4MzUgOS45ODggOTYuODgzNUgyMy45NzEyIiBzdHJva2U9IiNENTVDODAiIHN0cm9rZS13aWR0aD0iMi40OTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xLjk5NzYxIDI0Ljk3MDJWOS45ODgyM0MxLjk5NzYxIDcuODY5MDUgMi44Mzk0NCA1LjgzNjY1IDQuMzM3OTMgNC4zMzgxN0M1LjgzNjQyIDIuODM5NjggNy44Njg4MiAxLjk5NzgzIDkuOTg4IDEuOTk3ODNIMjMuOTcxMiIgc3Ryb2tlPSIjRDU1QzgwIiBzdHJva2Utd2lkdGg9IjIuNDk3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" alt="">iTeach<span>Support</span></div>
+    <nav class="pages" aria-label="iTeach Support">
+      <a href="index.html" aria-current="page">Issue Reporting Guide</a>
+      <a href="release-policy.html">Release Policy</a>
+    </nav>
   </div>
 </header>
 <main class="wrap">
-  <h1>Issue Reporting Guide</h1>
+  <div class="page-title">
+    <h1>Issue Reporting Guide</h1>
+    <nav class="resources" aria-label="Resources"><a href="#examples">Examples <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a href="https://github.com/orgs/Teachin-iTeach/projects/2" target="_blank" rel="noopener noreferrer">GitHub board <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></nav>
+  </div>
   <aside class="policy" aria-labelledby="policy-date">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
     <div>
@@ -397,7 +416,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

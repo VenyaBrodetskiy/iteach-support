@@ -54,9 +54,10 @@ h1 {font-size:clamp(29px,2.8vw,40px);line-height:1.15;font-weight:620;letter-spa
  .node.teacher,.node.team {padding:18px}
 }
 .node h2 {font-weight:570;letter-spacing:-.5px;font-size:21px;line-height:1.23}
-.node p {color:var(--body);font-size:15px;line-height:1.45;margin-top:7px}
-.team ul {color:#f4f4ff;font-size:15px;line-height:1.43;margin:12px 0 0;padding-left:17px}
-.team li+li {margin-top:7px}
+.teacher ul,.team ul {color:var(--body);font-size:15px;line-height:1.43;margin:12px 0 0;padding-left:17px}
+.teacher li+li,.team li+li {margin-top:7px}
+.teacher li::marker {color:var(--purple)}
+.team ul {color:#f4f4ff}
 .team li::marker {color:#c1bdfc}
 .link {grid-column:2;position:relative;height:2px;background:#989eb8}
 .fork,.elbow {grid-column:4;position:relative}
@@ -112,7 +113,9 @@ sup {line-height:0}
 .follow strong {color:var(--ink);font-weight:550}
 .coverage {margin:24px 0 0}
 .coverage strong {font-weight:570}
-.coverage p+p {margin-top:8px}
+.coverage ul {margin:8px 0 10px;padding-left:19px}
+.coverage li+li {margin-top:4px}
+.coverage li::marker {color:#2569ab}
 dialog {width:min(500px,92vw);padding:28px;border:1px solid var(--line);border-radius:20px;color:var(--ink);box-shadow:0 24px 72px #24273929}
 dialog::backdrop {background:#14152c77}
 .title-row {justify-content:space-between;gap:16px}
@@ -130,7 +133,7 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
  .teacher .symbol,.team .symbol {margin-right:4px;width:30px;height:30px}
  .node.teacher h2 {font-size:18px}
  .node h2 {font-size:20px}
- .node p,.route ul,.team ul {font-size:14px}
+ .node ul {font-size:14px}
  .actions {gap:12px}
  .action {font-size:13px}
 }
@@ -141,10 +144,9 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
  .node {padding:18px 20px}
  .teacher,.team {display:grid;grid-template-columns:46px 1fr;column-gap:15px;align-items:center}
  .node .symbol {grid-column:1;grid-row:1/4;margin:0;width:44px;height:44px}
- .teacher h2,.teacher p,.team h2,.team ul {grid-column:2}
- .team ul {margin-top:7px}
+ .teacher h2,.teacher ul,.team h2,.team ul {grid-column:2}
+ .teacher ul,.team ul {margin-top:7px}
  .node h2 {font-size:20px}
- .node p {margin-top:4px}
  .link {width:2px;height:28px;align-self:center}
  .link::after {transform:translateX(-50%) rotate(135deg);left:50%;top:auto;bottom:3px}
  .fork,.elbow {display:none}
@@ -177,7 +179,7 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
  .policy h2 {font-size:16px}
  .flow {padding:14px;margin-top:21px;border-radius:18px}
  .node {padding:15px;border-radius:13px}
- .node p,.case p,.route ul,.team ul {font-size:14px}
+ .case p,.node ul {font-size:14px}
  .teacher,.team {grid-template-columns:33px 1fr;column-gap:10px}
  .node .symbol {width:33px;height:33px;border-radius:9px;align-self:start}
  .symbol svg {width:21px;height:21px}
@@ -217,7 +219,10 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
     <article class="node teacher">
       <div class="symbol"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-messages-square" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></svg></div>
       <h2>Teacher</h2>
-      <p>Reports the issue in the school’s chat with the iTeach team. Developers aren’t in this chat.</p>
+      <ul>
+        <li>Reports issues in the school’s iTeach chat.</li>
+        <li>No developers in this chat.</li>
+      </ul>
     </article>
     <div class="link" aria-hidden="true"></div>
     <article class="node team">
@@ -307,7 +312,12 @@ textarea {font:400 15px/1.6 Rubik,Arial,sans-serif;color:var(--ink);background:#
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M19 19q0 3-4 3h-3"/></svg>
     <div>
       <h2 id="coverage-title">Who responds in Teams?</h2>
-      <p>On-call engineers respond in iTeach dev support during working hours. Several engineers will cover each shift for the first few weeks after launch. After that, one engineer will be on duty at a time. We’ll share the schedule and phone numbers directly with the iTeach team.</p>
+      <p>On-call engineers respond in <strong>iTeach dev support</strong> during working hours.</p>
+      <ul>
+        <li><strong>First few weeks after launch</strong> — several engineers per shift.</li>
+        <li><strong>After stabilization</strong> — one engineer per shift.</li>
+        <li>We’ll share the on-call schedule and phone numbers with you.</li>
+      </ul>
       <p><strong>No reply to a showstopper after a few minutes?</strong> Call the engineer on duty.</p>
     </div>
   </section>
